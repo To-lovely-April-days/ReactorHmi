@@ -1,0 +1,191 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ctrl="clr-namespace:ReactorHmi.Controls">
+
+  <!-- ====== EditableValue 模板 ====== -->
+  <ControlTheme x:Key="{x:Type ctrl:EditableValue}" TargetType="ctrl:EditableValue">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_Frame"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="6,2"
+                Margin="-6,0"
+                Cursor="Hand">
+          <Panel>
+            <!-- 显示态 -->
+            <StackPanel x:Name="PART_View"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Bottom"
+                        IsVisible="{Binding !IsEditing, RelativeSource={RelativeSource TemplatedParent}}">
+              <TextBlock x:Name="PART_DisplayText"
+                         VerticalAlignment="Bottom"
+                         FontFamily="{StaticResource UiFontFamily}"
+                         FontWeight="Bold"
+                         FontSize="16"
+                         Foreground="{StaticResource InkBrush}"
+                         FontFeatures="+tnum"
+                         Text="{Binding DisplayText, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <TextBlock x:Name="PART_DisplayUnit"
+                         Margin="4,0,0,0"
+                         VerticalAlignment="Bottom"
+                         FontSize="11"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource BodyBrush}"
+                         Text="{Binding Unit, RelativeSource={RelativeSource TemplatedParent}}"/>
+            </StackPanel>
+
+            <!-- 编辑态：显示编辑缓冲 + 闪烁光标（软键盘输入） -->
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Bottom"
+                        IsVisible="{Binding IsEditing, RelativeSource={RelativeSource TemplatedParent}}">
+              <TextBlock x:Name="PART_EditText"
+                         VerticalAlignment="Bottom"
+                         FontFamily="{StaticResource UiFontFamily}"
+                         FontWeight="Bold"
+                         FontSize="16"
+                         Foreground="{StaticResource PrimaryBrush}"
+                         FontFeatures="+tnum"
+                         Text="{Binding EditBuffer, RelativeSource={RelativeSource TemplatedParent}}"/>
+              <Border x:Name="PART_Caret"
+                      Width="2" Height="18"
+                      Margin="1,0,0,1"
+                      VerticalAlignment="Bottom"
+                      Background="{StaticResource PrimaryBrush}">
+                <Border.Styles>
+                  <Style Selector="Border#PART_Caret">
+                    <Style.Animations>
+                      <Animation Duration="0:0:1" IterationCount="Infinite">
+                        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame>
+                        <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0"/></KeyFrame>
+                        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame>
+                      </Animation>
+                    </Style.Animations>
+                  </Style>
+                </Border.Styles>
+              </Border>
+              <TextBlock Margin="4,0,0,0"
+                         VerticalAlignment="Bottom"
+                         FontSize="11"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource BodyBrush}"
+                         Text="{Binding Unit, RelativeSource={RelativeSource TemplatedParent}}"/>
+            </StackPanel>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <!-- hover 提示（虚线 + canvas-soft 底） -->
+    <Style Selector="^:pointerover /template/ Border#PART_Frame">
+      <Setter Property="BorderBrush" Value="{StaticResource MuteBrush}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasSoftBrush}"/>
+    </Style>
+
+    <!-- 编辑态外观 -->
+    <Style Selector="^[IsEditing=true] /template/ Border#PART_Frame">
+      <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+      <Setter Property="BoxShadow" Value="0 0 0 2 #1FA41626"/>
+    </Style>
+
+    <!-- big -->
+    <Style Selector="^[Big=true] /template/ TextBlock#PART_DisplayText">
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="ExtraBold"/>
+      <Setter Property="LetterSpacing" Value="-0.5"/>
+    </Style>
+    <Style Selector="^[Big=true] /template/ TextBlock#PART_EditText">
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="FontWeight" Value="ExtraBold"/>
+      <Setter Property="LetterSpacing" Value="-0.5"/>
+    </Style>
+    <Style Selector="^[Big=true] /template/ TextBlock#PART_DisplayUnit">
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+  </ControlTheme>
+
+  <!-- ====== EditableTime 模板 ====== -->
+  <ControlTheme x:Key="{x:Type ctrl:EditableTime}" TargetType="ctrl:EditableTime">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_Frame"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="6,2"
+                Margin="-6,0"
+                Cursor="Hand">
+          <Panel>
+            <TextBlock x:Name="PART_Display"
+                       Text="{Binding Display, RelativeSource={RelativeSource TemplatedParent}}"
+                       FontFamily="{StaticResource UiFontFamily}"
+                       FontSize="20"
+                       FontWeight="ExtraBold"
+                       LetterSpacing="-0.5"
+                       Foreground="{StaticResource InkBrush}"
+                       VerticalAlignment="Center"
+                       FontFeatures="+tnum"
+                       IsVisible="{Binding !IsEditing, RelativeSource={RelativeSource TemplatedParent}}"/>
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding IsEditing, RelativeSource={RelativeSource TemplatedParent}}">
+              <TextBlock x:Name="PART_EditText"
+                         Text="{Binding EditBuffer, RelativeSource={RelativeSource TemplatedParent}}"
+                         FontFamily="{StaticResource UiFontFamily}"
+                         FontSize="20"
+                         FontWeight="ExtraBold"
+                         LetterSpacing="-0.5"
+                         Foreground="{StaticResource PrimaryBrush}"
+                         FontFeatures="+tnum"
+                         VerticalAlignment="Center"/>
+              <TextBlock Text="（输入数字 HHMMSS）"
+                         x:Name="PART_Hint"
+                         FontSize="11"
+                         FontWeight="Normal"
+                         Foreground="{StaticResource MuteBrush}"
+                         VerticalAlignment="Center"
+                         Margin="6,0,0,0"/>
+              <Border Width="2" Height="22"
+                      Margin="1,0,0,0"
+                      VerticalAlignment="Center"
+                      Background="{StaticResource PrimaryBrush}">
+                <Border.Styles>
+                  <Style Selector="Border">
+                    <Style.Animations>
+                      <Animation Duration="0:0:1" IterationCount="Infinite">
+                        <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1"/></KeyFrame>
+                        <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0"/></KeyFrame>
+                        <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1"/></KeyFrame>
+                      </Animation>
+                    </Style.Animations>
+                  </Style>
+                </Border.Styles>
+              </Border>
+            </StackPanel>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^:pointerover /template/ Border#PART_Frame">
+      <Setter Property="BorderBrush" Value="{StaticResource MuteBrush}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasSoftBrush}"/>
+    </Style>
+
+    <Style Selector="^[IsEditing=true] /template/ Border#PART_Frame">
+      <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+      <Setter Property="BoxShadow" Value="0 0 0 2 #1FA41626"/>
+    </Style>
+
+    <!-- active 态文字变红 -->
+    <Style Selector="^[Active=true] /template/ TextBlock#PART_Display">
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+  </ControlTheme>
+
+</ResourceDictionary>

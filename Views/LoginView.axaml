@@ -1,0 +1,260 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ReactorHmi.ViewModels"
+             x:Class="ReactorHmi.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+  <UserControl.Styles>
+    <!-- 进入系统 / 登录 按钮 -->
+    <Style Selector="Button.login">
+      <Setter Property="Height" Value="58"/>
+      <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Padding" Value="40,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.login:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PrimaryDeepBrush}"/>
+      <Setter Property="TextElement.Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- 切换身份小按钮 -->
+    <Style Selector="Button.switch">
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource LineSoftBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="18,10"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.switch:pointerover /template/ ContentPresenter">
+      <Setter Property="TextElement.Foreground" Value="{StaticResource InkBrush}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid>
+    <!-- ===================== 阶段一：选身份 ===================== -->
+    <StackPanel IsVisible="{Binding IsOperator}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="0">
+      <TextBlock Text="系统登录"
+                 FontSize="34" FontWeight="ExtraBold"
+                 Foreground="{StaticResource InkBrush}"
+                 LetterSpacing="3"
+                 HorizontalAlignment="Center"/>
+      <Border Width="60" Height="3" CornerRadius="2"
+              Background="{StaticResource PrimaryBrush}"
+              Margin="0,8,0,28" HorizontalAlignment="Center"/>
+      <TextBlock Text="请选择登录身份"
+                 FontSize="13" FontWeight="SemiBold"
+                 Foreground="{StaticResource BodyBrush}"
+                 LetterSpacing="1"
+                 Margin="0,0,0,16" HorizontalAlignment="Center"/>
+
+      <!-- 双卡 -->
+      <Grid Width="760" ColumnDefinitions="*,22,*">
+        <!-- 普通用户卡 -->
+        <Border Grid.Column="0"
+                x:Name="OperatorCard"
+                Background="#FDF6F7"
+                BorderBrush="{StaticResource PrimaryBrush}"
+                BorderThickness="1.5"
+                CornerRadius="10"
+                Padding="26,26,28,22"
+                Cursor="Hand"
+                PointerPressed="OnPickOperator">
+          <StackPanel HorizontalAlignment="Center">
+            <Border Width="64" Height="64" CornerRadius="32"
+                    Background="{StaticResource PrimaryBrush}"
+                    ClipToBounds="True"
+                    Margin="0,0,0,14" HorizontalAlignment="Center">
+              <Image Source="avares://ReactorHmi/Assets/icon-operator.png"
+                     Width="38" Height="38"
+                     Stretch="Uniform"/>
+            </Border>
+            <TextBlock Text="普通用户"
+                       FontSize="22" FontWeight="ExtraBold"
+                       Foreground="{StaticResource InkBrush}"
+                       LetterSpacing="1" HorizontalAlignment="Center"/>
+            <TextBlock Text="普通操作员登录（无需密码）"
+                       FontSize="13" Foreground="{StaticResource BodyBrush}"
+                       Margin="0,6,0,0" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 管理员卡 -->
+        <Border Grid.Column="2"
+                Background="{StaticResource CanvasBrush}"
+                BorderBrush="{StaticResource LineSoftBrush}"
+                BorderThickness="1.5"
+                CornerRadius="10"
+                Padding="26,26,28,22"
+                Cursor="Hand"
+                PointerPressed="OnPickAdmin">
+          <StackPanel HorizontalAlignment="Center">
+            <Border Width="64" Height="64" CornerRadius="32"
+                    Background="{StaticResource CanvasSoftBrush}"
+                    ClipToBounds="True"
+                    Margin="0,0,0,14" HorizontalAlignment="Center">
+              <Image Source="avares://ReactorHmi/Assets/icon-admin.png"
+                     Width="38" Height="38"
+                     Stretch="Uniform"/>
+            </Border>
+            <TextBlock Text="管理员"
+                       FontSize="22" FontWeight="ExtraBold"
+                       Foreground="{StaticResource InkBrush}"
+                       LetterSpacing="1" HorizontalAlignment="Center"/>
+            <TextBlock Text="管理员登录（需要密码）"
+                       FontSize="13" Foreground="{StaticResource BodyBrush}"
+                       Margin="0,6,0,0" HorizontalAlignment="Center"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- 进入系统 -->
+      <Button Classes="login"
+              Content="进入系统"
+              Padding="64,0"
+              HorizontalAlignment="Center"
+              Margin="0,30,0,0"
+              Click="OnEnterOperator"/>
+    </StackPanel>
+
+    <!-- ===================== 阶段二：管理员密码 ===================== -->
+    <StackPanel IsVisible="{Binding IsAdmin}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,40,0,0"
+                Spacing="0">
+      <TextBlock Text="系统登录"
+                 FontSize="34" FontWeight="ExtraBold"
+                 Foreground="{StaticResource InkBrush}"
+                 LetterSpacing="3"
+                 HorizontalAlignment="Center"/>
+      <Border Width="60" Height="3" CornerRadius="2"
+              Background="{StaticResource PrimaryBrush}"
+              Margin="0,8,0,28" HorizontalAlignment="Center"/>
+
+      <!-- 身份状态条 -->
+      <Border Width="760"
+              Background="{StaticResource CanvasSoftBrush}"
+              CornerRadius="10"
+              Padding="22,16">
+        <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+          <Border Grid.Column="0"
+                  Width="44" Height="44" CornerRadius="22"
+                  Background="{StaticResource PrimaryBrush}"
+                  ClipToBounds="True">
+            <Image Source="avares://ReactorHmi/Assets/icon-admin.png"
+                   Width="26" Height="26" Stretch="Uniform"/>
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="3" Margin="14,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="管理员"
+                       FontSize="18" FontWeight="ExtraBold"
+                       Foreground="{StaticResource InkBrush}"
+                       LetterSpacing="0.5"/>
+            <TextBlock Text="管理员登录 · 需要密码验证"
+                       FontSize="12" Foreground="{StaticResource BodyBrush}"/>
+          </StackPanel>
+          <Button Grid.Column="2" Classes="switch"
+                  Content="⇄ 切换身份"
+                  Click="OnBackToSelect"/>
+        </Grid>
+      </Border>
+
+      <!-- 密码 + 登录 -->
+      <Grid Width="760" Margin="0,26,0,0" ColumnDefinitions="*,18,Auto" VerticalAlignment="Top">
+        <StackPanel Grid.Column="0" Spacing="10">
+          <TextBlock Text="请输入管理员密码"
+                     FontSize="13" FontWeight="SemiBold"
+                     Foreground="{StaticResource BodyBrush}"
+                     LetterSpacing="0.5"/>
+          <!-- 密码框 -->
+          <Border x:Name="PwBox"
+                  Height="58"
+                  Background="{StaticResource CanvasBrush}"
+                  BorderThickness="1.5"
+                  CornerRadius="6"
+                  Padding="18,0"
+                  Cursor="Hand"
+                  PointerPressed="OnPwBoxPressed">
+            <Border.Styles>
+              <Style Selector="Border#PwBox">
+                <Setter Property="BorderBrush" Value="{StaticResource LineSoftBrush}"/>
+              </Style>
+            </Border.Styles>
+            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+              <!-- 占位 / 圆点 / 明文 -->
+              <Panel Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <TextBlock Text="请输入密码"
+                           FontSize="15"
+                           Foreground="{StaticResource MuteBrush}"
+                           VerticalAlignment="Center"
+                           IsVisible="{Binding !HasPassword}"/>
+                <TextBlock Text="{Binding PasswordDisplay}"
+                           FontSize="19" FontWeight="Bold"
+                           Foreground="{StaticResource InkBrush}"
+                           LetterSpacing="3"
+                           VerticalAlignment="Center"
+                           FontFeatures="+tnum"
+                           IsVisible="{Binding HasPassword}"/>
+              </Panel>
+              <!-- 眼睛 -->
+              <Viewbox Grid.Column="1" Width="22" Height="22"
+                       Cursor="Hand"
+                       PointerPressed="OnToggleShowPw">
+                <Panel>
+                  <Path Data="{StaticResource IconEye}"
+                        Stroke="{StaticResource MuteBrush}"
+                        StrokeThickness="1.8"
+                        StrokeLineCap="Round" StrokeJoin="Round"
+                        Fill="Transparent"
+                        IsVisible="{Binding IsMasked}"/>
+                  <Path Data="{StaticResource IconEyeOff}"
+                        Stroke="{StaticResource MuteBrush}"
+                        StrokeThickness="1.8"
+                        StrokeLineCap="Round" StrokeJoin="Round"
+                        Fill="Transparent"
+                        IsVisible="{Binding ShowPassword}"/>
+                </Panel>
+              </Viewbox>
+            </Grid>
+          </Border>
+          <!-- 错误信息 -->
+          <TextBlock Text="{Binding Error}"
+                     FontSize="12" FontWeight="Bold"
+                     Foreground="{StaticResource PrimaryBrush}"
+                     IsVisible="{Binding HasError}"
+                     Height="14"/>
+        </StackPanel>
+
+        <!-- 登录按钮 -->
+        <Button Grid.Column="2" Classes="login"
+                VerticalAlignment="Top"
+                Margin="0,29,0,0"
+                Click="OnSubmitAdmin">
+          <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Viewbox Width="17" Height="17">
+              <Path Data="{StaticResource IconLock}"
+                    Stroke="#FFFFFF" StrokeThickness="2"
+                    StrokeLineCap="Round" StrokeJoin="Round"
+                    Fill="Transparent"/>
+            </Viewbox>
+            <TextBlock Text="登录" FontSize="17" FontWeight="Bold" LetterSpacing="2"
+                       Foreground="#FFFFFF" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </StackPanel>
+  </Grid>
+</UserControl>

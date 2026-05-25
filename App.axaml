@@ -1,0 +1,158 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ReactorHmi"
+             xmlns:controls="clr-namespace:ReactorHmi.Controls"
+             x:Class="ReactorHmi.App"
+             RequestedThemeVariant="Light">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://ReactorHmi/Assets/Icons.axaml"/>
+        <ResourceInclude Source="avares://ReactorHmi/Controls/Editable.axaml"/>
+        <ResourceInclude Source="avares://ReactorHmi/Controls/OpCard.axaml"/>
+        <ResourceInclude Source="avares://ReactorHmi/Controls/NavPill.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <!-- ====== Colors ====== -->
+      <Color x:Key="PrimaryColor">#A41626</Color>
+      <Color x:Key="PrimaryDeepColor">#7D0F1D</Color>
+      <Color x:Key="PrimaryLightColor">#E0394C</Color>
+      <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+      <Color x:Key="InkColor">#25282B</Color>
+      <Color x:Key="BodyColor">#7E7E7E</Color>
+      <Color x:Key="MuteColor">#BEBEBE</Color>
+      <Color x:Key="CanvasColor">#FFFFFF</Color>
+      <Color x:Key="CanvasSoftColor">#F2F2F2</Color>
+      <Color x:Key="LineSoftColor">#EBE9E3</Color>
+      <Color x:Key="OnDarkColor">#FFFFFF</Color>
+
+      <!-- ====== Brushes ====== -->
+      <SolidColorBrush x:Key="PrimaryBrush" Color="#A41626"/>
+      <SolidColorBrush x:Key="PrimaryDeepBrush" Color="#7D0F1D"/>
+      <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E0394C"/>
+      <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="InkBrush" Color="#25282B"/>
+      <SolidColorBrush x:Key="BodyBrush" Color="#7E7E7E"/>
+      <SolidColorBrush x:Key="MuteBrush" Color="#BEBEBE"/>
+      <SolidColorBrush x:Key="CanvasBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="CanvasSoftBrush" Color="#F2F2F2"/>
+      <SolidColorBrush x:Key="LineSoftBrush" Color="#EBE9E3"/>
+      <SolidColorBrush x:Key="OnDarkBrush" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="LedOnBrush" Color="#4ADE80"/>
+      <SolidColorBrush x:Key="GreenInkBrush" Color="#2D8659"/>
+
+      <!-- ====== CornerRadii ====== -->
+      <CornerRadius x:Key="CardRadius">6</CornerRadius>
+      <CornerRadius x:Key="PillMd">32</CornerRadius>
+
+      <!-- ====== Font ====== -->
+      <FontFamily x:Key="UiFontFamily">avares://Avalonia.Fonts.Inter/Assets#Inter, Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif</FontFamily>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- ====== Window 默认 ====== -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource UiFontFamily}"/>
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+    </Style>
+
+    <!-- ====== TextBlock 默认颜色 ====== -->
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+    </Style>
+
+    <!-- ====== Card 卡片 ====== -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{StaticResource CanvasBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource CanvasSoftBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+
+    <Style Selector="TextBlock.title-zh">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+      <Setter Property="LetterSpacing" Value="0.5"/>
+    </Style>
+    <Style Selector="TextBlock.title-en">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+      <Setter Property="LetterSpacing" Value="2"/>
+    </Style>
+
+    <!-- ====== Chip 状态徽章 ====== -->
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{StaticResource CanvasSoftBrush}"/>
+      <Setter Property="CornerRadius" Value="32"/>
+      <Setter Property="Padding" Value="12,4"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.chip > TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="LetterSpacing" Value="0.5"/>
+      <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+    </Style>
+    <Style Selector="Border.chip.run">
+      <Setter Property="Background" Value="#1A2D8659"/>
+    </Style>
+    <Style Selector="Border.chip.run > TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource GreenInkBrush}"/>
+    </Style>
+    <Style Selector="Border.chip.heat">
+      <Setter Property="Background" Value="#14A41626"/>
+    </Style>
+    <Style Selector="Border.chip.heat > TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+    <Style Selector="Border.chip.idle">
+      <Setter Property="Background" Value="{StaticResource CanvasSoftBrush}"/>
+    </Style>
+    <Style Selector="Border.chip.idle > TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+    </Style>
+
+    <!-- ====== PV / SV 标签 ====== -->
+    <Style Selector="TextBlock.kpi-lab">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+      <Setter Property="LetterSpacing" Value="1.5"/>
+      <Setter Property="MinWidth" Value="20"/>
+      <Setter Property="VerticalAlignment" Value="Bottom"/>
+    </Style>
+    <Style Selector="TextBlock.kpi-val">
+      <Setter Property="FontSize" Value="32"/>
+      <Setter Property="FontWeight" Value="ExtraBold"/>
+      <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
+      <Setter Property="LetterSpacing" Value="-1"/>
+      <Setter Property="LineHeight" Value="32"/>
+      <Setter Property="VerticalAlignment" Value="Bottom"/>
+    </Style>
+    <Style Selector="TextBlock.kpi-val.brand">
+      <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.kpi-unit">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Bottom"/>
+    </Style>
+
+    <Style Selector="TextBlock.sv-lab">
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource BodyBrush}"/>
+      <Setter Property="LetterSpacing" Value="1.5"/>
+      <Setter Property="MinWidth" Value="20"/>
+      <Setter Property="VerticalAlignment" Value="Bottom"/>
+    </Style>
+  </Application.Styles>
+</Application>

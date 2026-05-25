@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:ReactorHmi.Controls"
+             x:Class="ReactorHmi.Controls.TopBar"
+             x:DataType="ctrl:TopBar">
+
+  <Border Background="{StaticResource CanvasBrush}"
+          BorderBrush="{StaticResource LineSoftBrush}"
+          BorderThickness="0,0,0,1"
+          Padding="32,0"
+          Height="76">
+    <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+      <!-- 品牌 -->
+      <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+        <Image Source="avares://ReactorHmi/Assets/logo.png"
+               Height="44"
+               Stretch="Uniform"/>
+        <StackPanel Spacing="3" VerticalAlignment="Center">
+          <TextBlock Text="霍桐仪器"
+                     FontSize="18"
+                     FontWeight="ExtraBold"
+                     Foreground="{StaticResource InkBrush}"
+                     LetterSpacing="1"/>
+          <TextBlock Text="HUOTONG INSTRUMENT"
+                     FontSize="11"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BodyBrush}"
+                     LetterSpacing="1.5"/>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 中间标题 -->
+      <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="反应釜控制系统"
+                   FontSize="26"
+                   FontWeight="ExtraBold"
+                   Foreground="{StaticResource InkBrush}"
+                   LetterSpacing="6"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="REACTOR CONTROL SYSTEM"
+                   FontSize="11"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource BodyBrush}"
+                   LetterSpacing="4"
+                   HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- 右侧 -->
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+        <!-- wifi -->
+        <Viewbox Width="22" Height="22" VerticalAlignment="Center">
+          <Path Data="{StaticResource IconWifiOn}"
+                Stroke="{StaticResource PrimaryBrush}"
+                StrokeThickness="2"
+                StrokeLineCap="Round"
+                StrokeJoin="Round"
+                Fill="Transparent"
+                IsVisible="{Binding Online, RelativeSource={RelativeSource AncestorType=ctrl:TopBar}}"/>
+        </Viewbox>
+        <Viewbox Width="22" Height="22" VerticalAlignment="Center"
+                 IsVisible="{Binding !Online, RelativeSource={RelativeSource AncestorType=ctrl:TopBar}}">
+          <Path Data="{StaticResource IconWifiOff}"
+                Stroke="{StaticResource MuteBrush}"
+                StrokeThickness="2"
+                StrokeLineCap="Round"
+                StrokeJoin="Round"
+                Fill="Transparent"/>
+        </Viewbox>
+
+        <Rectangle Width="1" Height="32" Fill="{StaticResource LineSoftBrush}"/>
+
+        <StackPanel Spacing="3" VerticalAlignment="Center">
+          <TextBlock Text="服务热线"
+                     FontSize="10"
+                     FontWeight="SemiBold"
+                     Foreground="{StaticResource BodyBrush}"
+                     LetterSpacing="2"
+                     TextAlignment="Right"/>
+          <TextBlock Text="180 9251 5967"
+                     FontSize="15"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource InkBrush}"
+                     LetterSpacing="0.5"
+                     TextAlignment="Right"/>
+        </StackPanel>
+
+        <Rectangle Width="1" Height="32" Fill="{StaticResource LineSoftBrush}"/>
+
+        <StackPanel Spacing="2" VerticalAlignment="Center">
+          <TextBlock Text="{Binding TimeStr, RelativeSource={RelativeSource AncestorType=ctrl:TopBar}}"
+                     FontSize="17"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource InkBrush}"
+                     LetterSpacing="0.5"
+                     TextAlignment="Right"
+                     FontFeatures="+tnum"
+                     Width="92"/>
+          <TextBlock Text="{Binding DateStr, RelativeSource={RelativeSource AncestorType=ctrl:TopBar}}"
+                     FontSize="10"
+                     FontWeight="Medium"
+                     Foreground="{StaticResource BodyBrush}"
+                     LetterSpacing="1"
+                     TextAlignment="Right"
+                     FontFeatures="+tnum"/>
+        </StackPanel>
+
+        <!-- 用户头像 -->
+        <Border Width="40" Height="40" CornerRadius="20"
+                ClipToBounds="True"
+                Background="{StaticResource CanvasSoftBrush}"
+                BorderBrush="{StaticResource LineSoftBrush}"
+                BorderThickness="1">
+          <Image Source="avares://ReactorHmi/Assets/user-avatar.png"
+                 Stretch="UniformToFill"/>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

@@ -1,0 +1,390 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ReactorHmi.ViewModels"
+             xmlns:ctrl="clr-namespace:ReactorHmi.Controls"
+             x:Class="ReactorHmi.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+  <Grid RowDefinitions="*,76">
+    <!-- =========== 主区域 - 3 列 =========== -->
+    <Grid Grid.Row="0" ColumnDefinitions="296,*,296" Margin="32,20">
+      <Grid.Resources>
+        <Thickness x:Key="ColGap">0,0,18,0</Thickness>
+      </Grid.Resources>
+
+      <!-- =========== 左列 =========== -->
+      <Grid Grid.Column="0" RowDefinitions="1.2*,16,1.2*,16,*" Margin="0,0,18,0">
+
+        <!-- ===== 釜温卡片 ===== -->
+        <Border Grid.Row="0" Classes="card">
+          <Grid RowDefinitions="Auto,*">
+            <!-- head -->
+            <Grid Grid.Row="0" Margin="18,14,18,10" ColumnDefinitions="*,Auto">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <TextBlock Text="釜温" Classes="title-zh"/>
+                <TextBlock Text="KETTLE TEMP" Classes="title-en"/>
+              </StackPanel>
+              <Border Grid.Column="1" Classes="chip run">
+                <TextBlock Text="正常"/>
+              </Border>
+            </Grid>
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource CanvasSoftBrush}"/>
+
+            <!-- body -->
+            <Grid Grid.Row="1" Margin="18,16,18,18" ColumnDefinitions="*,12,Auto" VerticalAlignment="Center">
+              <!-- kpi -->
+              <StackPanel Grid.Column="0" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="PV" Classes="kpi-lab"/>
+                  <TextBlock Text="026.1" Classes="kpi-val brand"/>
+                  <TextBlock Text="°C" Classes="kpi-unit"/>
+                </StackPanel>
+                <Rectangle Height="1" Fill="{StaticResource CanvasSoftBrush}" Margin="0,0,0,0"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,0">
+                  <TextBlock Text="SV" Classes="sv-lab"/>
+                  <ctrl:EditableValue Value="{Binding SvKettleTemp, Mode=TwoWay}" Tag="釜温SV"
+                                      Unit="°C" Decimals="1" Min="0" Max="200"
+                                      VerticalAlignment="Bottom"/>
+                </StackPanel>
+              </StackPanel>
+              <!-- gauge -->
+              <ctrl:HalfGauge Grid.Column="2" Value="26.1" Max="150"/>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- ===== 搅拌卡片 ===== -->
+        <Border Grid.Row="2" Classes="card">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" Margin="18,14,18,10" ColumnDefinitions="*,Auto">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <TextBlock Text="搅拌" Classes="title-zh"/>
+                <TextBlock Text="STIRRING" Classes="title-en"/>
+              </StackPanel>
+              <Border Grid.Column="1" Classes="chip idle">
+                <TextBlock Text="待机"/>
+              </Border>
+            </Grid>
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource CanvasSoftBrush}"/>
+
+            <Grid Grid.Row="1" Margin="18,16,18,18" ColumnDefinitions="*,12,Auto" VerticalAlignment="Center">
+              <StackPanel Grid.Column="0" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="PV" Classes="kpi-lab"/>
+                  <TextBlock Text="000" Classes="kpi-val"/>
+                  <TextBlock Text="RPM" Classes="kpi-unit"/>
+                </StackPanel>
+                <Rectangle Height="1" Fill="{StaticResource CanvasSoftBrush}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="SV" Classes="sv-lab"/>
+                  <ctrl:EditableValue Value="{Binding SvStirring, Mode=TwoWay}" Tag="搅拌SV"
+                                      Unit="RPM" Decimals="0" Min="0" Max="1000"
+                                      VerticalAlignment="Bottom"/>
+                </StackPanel>
+              </StackPanel>
+              <ctrl:CircleDial Grid.Column="2" Value="0" Max="1000"/>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- ===== 压力卡片 ===== -->
+        <Border Grid.Row="4" Classes="card">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" Margin="18,14,18,10" ColumnDefinitions="*,Auto">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <TextBlock Text="压力" Classes="title-zh"/>
+                <TextBlock Text="PRESSURE" Classes="title-en"/>
+              </StackPanel>
+              <Border Grid.Column="1" Classes="chip run">
+                <TextBlock Text="安全"/>
+              </Border>
+            </Grid>
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource CanvasSoftBrush}"/>
+
+            <Grid Grid.Row="1" Margin="18,16,18,18" ColumnDefinitions="*,12,Auto" VerticalAlignment="Center">
+              <StackPanel Grid.Column="0" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="PV" Classes="kpi-lab"/>
+                  <TextBlock Text="00.00" Classes="kpi-val"/>
+                  <TextBlock Text="MPa" Classes="kpi-unit"/>
+                </StackPanel>
+              </StackPanel>
+              <ctrl:HalfGauge Grid.Column="2" Value="0" Max="30"/>
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- =========== 中央 hero =========== -->
+      <Border Grid.Column="1" Classes="card" Margin="0">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="24,18,24,24">
+          <!-- eyebrow -->
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Bottom">
+              <TextBlock Text="1# REACTOR"
+                         FontSize="14"
+                         FontWeight="ExtraBold"
+                         Foreground="{StaticResource InkBrush}"
+                         LetterSpacing="3"/>
+              <TextBlock Text="1L · CSTR · HT-R200X"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource BodyBrush}"
+                         LetterSpacing="1"
+                         VerticalAlignment="Bottom"/>
+            </StackPanel>
+            <Border Grid.Column="1" Classes="chip run">
+              <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Ellipse Width="6" Height="6" Fill="#2D8659" VerticalAlignment="Center"/>
+                <TextBlock Text="反应进行中"/>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- canvas - 反应釜照片 -->
+          <Grid Grid.Row="1" Margin="0,8">
+            <Image Source="avares://ReactorHmi/Assets/reactor.png"
+                   Stretch="Uniform"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+          </Grid>
+
+          <!-- CTA -->
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="14" HorizontalAlignment="Center">
+            <ctrl:OpCard Width="260"
+                         IsOn="{Binding Heating, Mode=TwoWay}"
+                         NameZh="加热"
+                         NameEn="HEATING"
+                         OnText="ON · 运行中"
+                         OffText="OFF · 已停止"
+                         IconData="{StaticResource IconPower}"/>
+
+            <ctrl:OpCard Width="260"
+                         IsOn="{Binding Stirring, Mode=TwoWay}"
+                         NameZh="搅拌"
+                         NameEn="STIRRING"
+                         OnText="ON · 运行中"
+                         OffText="OFF · 已停止"
+                         IconData="{StaticResource IconRotate}"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- =========== 右列 =========== -->
+      <Grid Grid.Column="2" RowDefinitions="1.8*,16,1.2*" Margin="18,0,0,0">
+
+        <!-- ===== 炉温 jumbo ===== -->
+        <Border Grid.Row="0" Classes="card">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" Margin="18,14,18,10" ColumnDefinitions="*,Auto">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <TextBlock Text="炉温" Classes="title-zh"/>
+                <TextBlock Text="FURNACE TEMP" Classes="title-en"/>
+              </StackPanel>
+              <Border Grid.Column="1" Classes="chip heat">
+                <TextBlock Text="加热中"/>
+              </Border>
+            </Grid>
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource CanvasSoftBrush}"/>
+
+            <Grid Grid.Row="1" Margin="18,16,18,18" RowDefinitions="*,Auto">
+              <!-- jumbo -->
+              <StackPanel Grid.Row="0" Spacing="4"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                <TextBlock Text="PV · CURRENT"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource BodyBrush}"
+                           LetterSpacing="2.5"
+                           HorizontalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,4">
+                  <TextBlock Text="164.8"
+                             FontSize="64"
+                             FontWeight="ExtraBold"
+                             LetterSpacing="-2"
+                             LineHeight="64"
+                             Foreground="{StaticResource PrimaryBrush}"
+                             VerticalAlignment="Bottom"/>
+                  <TextBlock Text="°C"
+                             FontSize="18"
+                             FontWeight="Bold"
+                             LetterSpacing="0.5"
+                             Foreground="{StaticResource InkBrush}"
+                             VerticalAlignment="Bottom"
+                             Margin="0,0,0,8"/>
+                </StackPanel>
+                <TextBlock Text="{Binding FurnacePctText}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource BodyBrush}"
+                           HorizontalAlignment="Center"/>
+              </StackPanel>
+
+              <!-- jumbo-meta -->
+              <Border Grid.Row="1" BorderBrush="{StaticResource CanvasSoftBrush}" BorderThickness="0,1,0,0"
+                      Padding="0,14,0,0" Margin="0,12,0,0">
+                <Grid ColumnDefinitions="*,14,*">
+                  <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="SV 设定"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource BodyBrush}"
+                               LetterSpacing="1.5"/>
+                    <ctrl:EditableValue Value="{Binding SvFurnace, Mode=TwoWay}" Tag="炉温SV"
+                                        Unit="°C" Decimals="1" Min="0" Max="500"
+                                        HorizontalAlignment="Left"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Spacing="2" HorizontalAlignment="Right">
+                    <TextBlock Text="上限"
+                               FontSize="10"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource BodyBrush}"
+                               LetterSpacing="1.5"
+                               HorizontalAlignment="Right"/>
+                    <ctrl:EditableValue Value="{Binding LimitFurnace, Mode=TwoWay}" Tag="炉温上限"
+                                        Unit="°C" Decimals="1" Min="50" Max="500"
+                                        HorizontalAlignment="Right"/>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- ===== 计时器 ===== -->
+        <Border Grid.Row="2" Classes="card">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" Margin="18,14,18,10" ColumnDefinitions="*,Auto">
+              <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                <TextBlock Text="计时器" Classes="title-zh"/>
+                <TextBlock Text="TIMERS" Classes="title-en"/>
+              </StackPanel>
+            </Grid>
+            <Rectangle Grid.Row="0" Height="1" VerticalAlignment="Bottom"
+                       Fill="{StaticResource CanvasSoftBrush}"/>
+
+            <StackPanel Grid.Row="1" Margin="18,4,18,4" VerticalAlignment="Center">
+              <!-- 总计时（active 状态） -->
+              <Border BorderBrush="{StaticResource CanvasSoftBrush}" BorderThickness="0,0,0,1"
+                      Padding="0,13">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="总计时"
+                             FontSize="12"
+                             FontWeight="Bold"
+                             Foreground="{StaticResource InkBrush}"
+                             LetterSpacing="1.5"
+                             VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="1"
+                             Text="{Binding TotalTimerText}"
+                             FontSize="20"
+                             FontWeight="ExtraBold"
+                             LetterSpacing="-0.5"
+                             Foreground="{StaticResource PrimaryBrush}"
+                             VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+              <!-- 定时 -->
+              <Border BorderBrush="{StaticResource CanvasSoftBrush}" BorderThickness="0,0,0,1"
+                      Padding="0,13">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="定时"
+                             FontSize="12"
+                             FontWeight="Bold"
+                             Foreground="{StaticResource BodyBrush}"
+                             LetterSpacing="1.5"
+                             VerticalAlignment="Center"/>
+                  <ctrl:EditableTime Grid.Column="1"
+                                     Value="{Binding PresetTime, Mode=TwoWay}" Tag="定时"
+                                     VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+              <!-- 保温 -->
+              <Border Padding="0,13">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="保温"
+                             FontSize="12"
+                             FontWeight="Bold"
+                             Foreground="{StaticResource BodyBrush}"
+                             LetterSpacing="1.5"
+                             VerticalAlignment="Center"/>
+                  <ctrl:EditableTime Grid.Column="1"
+                                     Value="{Binding HoldTime, Mode=TwoWay}" Tag="保温"
+                                     VerticalAlignment="Center"/>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- =========== 底栏 =========== -->
+    <Border Grid.Row="1" Background="{StaticResource InkBrush}" Padding="32,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+        <!-- 退出 -->
+        <Button BorderThickness="0"
+                Padding="6,8"
+                Content="← 退出登录"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Click="OnLogout">
+          <Button.Styles>
+            <Style Selector="Button">
+              <Setter Property="Background" Value="Transparent"/>
+              <Setter Property="Foreground" Value="#B3FFFFFF"/>
+            </Style>
+            <Style Selector="Button:pointerover /template/ ContentPresenter">
+              <Setter Property="Background" Value="#1AFFFFFF"/>
+              <Setter Property="TextElement.Foreground" Value="#FFFFFF"/>
+            </Style>
+            <Style Selector="Button:pressed /template/ ContentPresenter">
+              <Setter Property="Background" Value="#1AFFFFFF"/>
+              <Setter Property="TextElement.Foreground" Value="#FFFFFF"/>
+            </Style>
+          </Button.Styles>
+        </Button>
+
+        <!-- 导航 -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Center">
+          <ctrl:NavPill EnText="HOME" ZhText="主页" IsActive="{Binding IsHomeActive}"
+                        IconData="{StaticResource IconHome}"
+                        PointerPressed="OnNavHome"/>
+          <ctrl:NavPill EnText="GRAPH" ZhText="曲线" IsActive="{Binding IsGraphActive}"
+                        IconData="{StaticResource IconGraph}"
+                        PointerPressed="OnNavGraph"/>
+          <ctrl:NavPill EnText="DATA" ZhText="记录" IsActive="{Binding IsDataActive}"
+                        IconData="{StaticResource IconData}"
+                        PointerPressed="OnNavData"/>
+          <ctrl:NavPill EnText="SETTING" ZhText="设置" IsActive="{Binding IsSettingActive}"
+                        IconData="{StaticResource IconSetting}"
+                        PointerPressed="OnNavSetting"/>
+          <ctrl:NavPill EnText="ERROR" ZhText="报警" IsActive="{Binding IsErrorActive}"
+                        IconData="{StaticResource IconError}"
+                        PointerPressed="OnNavError"/>
+        </StackPanel>
+
+        <!-- 型号 -->
+        <StackPanel Grid.Column="2" Spacing="3" VerticalAlignment="Center">
+          <TextBlock Text="MODEL"
+                     FontSize="10"
+                     FontWeight="SemiBold"
+                     Foreground="#80FFFFFF"
+                     LetterSpacing="2"
+                     TextAlignment="Right"/>
+          <TextBlock Text="HT-R200X"
+                     FontSize="15"
+                     FontWeight="ExtraBold"
+                     Foreground="{StaticResource OnDarkBrush}"
+                     LetterSpacing="1"
+                     TextAlignment="Right"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

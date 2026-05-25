@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ReactorHmi.Controls.OnScreenKeyboard"
+             ClipToBounds="False">
+
+  <UserControl.Styles>
+    <!-- 普通键帽 -->
+    <Style Selector="Button.key">
+      <Setter Property="Height" Value="50"/>
+      <Setter Property="MinWidth" Value="0"/>
+      <Setter Property="Margin" Value="3.5"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Background" Value="#3A3E42"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#1AFFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.key:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#4A4E52"/>
+      <Setter Property="TextElement.Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.key:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="TextElement.Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- 功能键（深色、小字） -->
+    <Style Selector="Button.fn">
+      <Setter Property="Background" Value="#2E3236"/>
+      <Setter Property="Foreground" Value="#B3FFFFFF"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- 强调键（红色：确认/完成） -->
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#B81A2C"/>
+    </Style>
+    <Style Selector="Button.accent:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource PrimaryDeepBrush}"/>
+    </Style>
+
+    <!-- Caps 激活态 -->
+    <Style Selector="Button.capson">
+      <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <!-- 键盘主体：深色背景，从底部升起 -->
+  <Border Background="{StaticResource InkBrush}" Padding="28,0,28,18">
+    <StackPanel Spacing="0">
+      <!-- 输入预览栏 -->
+      <Border x:Name="PreviewBar"
+              Background="#15FFFFFF"
+              CornerRadius="8"
+              Padding="18,12"
+              Margin="0,12,0,12"
+              MaxWidth="1180"
+              HorizontalAlignment="Stretch">
+        <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Border Width="4" Height="20" CornerRadius="2" Background="{StaticResource PrimaryLightBrush}"/>
+            <TextBlock x:Name="PreviewTitle"
+                       Text="设定值"
+                       FontSize="14" FontWeight="SemiBold"
+                       Foreground="#B3FFFFFF"
+                       LetterSpacing="1"
+                       VerticalAlignment="Center"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                      HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="PreviewValue"
+                       Text=""
+                       FontSize="26" FontWeight="ExtraBold"
+                       Foreground="#FFFFFF"
+                       FontFeatures="+tnum"
+                       LetterSpacing="0.5"
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="PreviewUnit"
+                       Text=""
+                       FontSize="14" FontWeight="SemiBold"
+                       Foreground="#80FFFFFF"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,0,3"/>
+          </StackPanel>
+          <Button x:Name="CancelBtn"
+                  Grid.Column="2"
+                  Content="取消"
+                  Background="Transparent"
+                  Foreground="#99FFFFFF"
+                  BorderBrush="#33FFFFFF"
+                  BorderThickness="1"
+                  CornerRadius="6"
+                  Padding="16,7"
+                  FontSize="13"
+                  FontWeight="SemiBold"
+                  Cursor="Hand"/>
+        </Grid>
+      </Border>
+
+      <!-- 键位区 -->
+      <StackPanel x:Name="Rows" Spacing="0" MaxWidth="1180" HorizontalAlignment="Stretch"/>
+    </StackPanel>
+  </Border>
+</UserControl>

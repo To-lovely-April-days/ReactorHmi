@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ReactorHmi.ViewModels"
+        xmlns:ctrl="clr-namespace:ReactorHmi.Controls"
+        xmlns:views="clr-namespace:ReactorHmi.Views"
+        x:Class="ReactorHmi.Views.ShellWindow"
+        x:DataType="vm:ShellViewModel"
+        Title="霍桐反应釜控制系统"
+        Width="1280" Height="800"
+        WindowState="FullScreen"
+        SystemDecorations="None"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="0"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource CanvasBrush}"
+        FontFamily="{StaticResource UiFontFamily}"
+        Focusable="True"
+        KeyDown="OnWindowKeyDown">
+
+  <!-- 外层等比缩放，适配任意触摸屏分辨率 -->
+  <Border Background="{StaticResource CanvasBrush}">
+    <Viewbox Stretch="Uniform">
+      <Panel Width="1280" Height="800">
+
+        <!-- 主体：顶栏 + 内容区 -->
+        <Grid RowDefinitions="76,*">
+          <!-- 复用顶栏 -->
+          <ctrl:TopBar Grid.Row="0"/>
+
+          <!-- 内容区：登录页 / 主界面 切换 -->
+          <Panel Grid.Row="1">
+            <views:LoginView DataContext="{Binding Login}"
+                             IsVisible="{Binding $parent[Window].((vm:ShellViewModel)DataContext).IsLogin}"/>
+            <views:MainView DataContext="{Binding Main}"
+                            IsVisible="{Binding $parent[Window].((vm:ShellViewModel)DataContext).IsMain}"/>
+          </Panel>
+        </Grid>
+
+        <!-- 底部全局软键盘（滑入） -->
+        <Border x:Name="KbHost"
+                VerticalAlignment="Bottom"
+                IsVisible="{Binding KeyboardOpen}">
+          <ctrl:OnScreenKeyboard x:Name="Keyboard"/>
+        </Border>
+
+      </Panel>
+    </Viewbox>
+  </Border>
+</Window>

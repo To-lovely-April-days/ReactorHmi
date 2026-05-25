@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Lucide-style stroke icons, viewBox 0 0 24 24 -->
+  <!-- home -->
+  <StreamGeometry x:Key="IconHome">M3,12 L12,3 L21,12 M5,10 L5,20 A1,1 0 0 0 6,21 L18,21 A1,1 0 0 0 19,20 L19,10</StreamGeometry>
+  <!-- graph -->
+  <StreamGeometry x:Key="IconGraph">M3,3 L3,21 L21,21 M7,14 L11,10 L15,13 L20,7</StreamGeometry>
+  <!-- data (database) -->
+  <StreamGeometry x:Key="IconData">M12,2 C16.418,2 20,3.343 20,5 C20,6.657 16.418,8 12,8 C7.582,8 4,6.657 4,5 C4,3.343 7.582,2 12,2 Z M4,5 L4,11 C4,12.7 7.6,14 12,14 C16.4,14 20,12.7 20,11 L20,5 M4,11 L4,17 C4,18.7 7.6,20 12,20 C16.4,20 20,18.7 20,17 L20,11</StreamGeometry>
+  <!-- settings -->
+  <StreamGeometry x:Key="IconSetting">M12,9 A3,3 0 0 0 9,12 A3,3 0 0 0 12,15 A3,3 0 0 0 15,12 A3,3 0 0 0 12,9 Z M19.4,15 A1.65,1.65 0 0 0 19.73,16.82 L19.79,16.88 A2,2 0 1 1 16.96,19.71 L16.9,19.65 A1.65,1.65 0 0 0 15.08,19.32 A1.65,1.65 0 0 0 14.08,20.83 L14.08,21 A2,2 0 1 1 10.08,21 L10.08,20.91 A1.65,1.65 0 0 0 9,19.4 A1.65,1.65 0 0 0 7.18,19.73 L7.12,19.79 A2,2 0 1 1 4.29,16.96 L4.35,16.9 A1.65,1.65 0 0 0 4.68,15.08 A1.65,1.65 0 0 0 3.17,14.08 L3,14.08 A2,2 0 1 1 3,10.08 L3.09,10.08 A1.65,1.65 0 0 0 4.6,9 A1.65,1.65 0 0 0 4.27,7.18 L4.21,7.12 A2,2 0 1 1 7.04,4.29 L7.1,4.35 A1.65,1.65 0 0 0 8.92,4.68 L9,4.68 A1.65,1.65 0 0 0 10,3.17 L10,3 A2,2 0 1 1 14,3 L14,3.09 A1.65,1.65 0 0 0 15,4.6 A1.65,1.65 0 0 0 16.82,4.27 L16.88,4.21 A2,2 0 1 1 19.71,7.04 L19.65,7.1 A1.65,1.65 0 0 0 19.32,8.92 L19.32,9 A1.65,1.65 0 0 0 20.83,10 L21,10 A2,2 0 1 1 21,14 L20.91,14 A1.65,1.65 0 0 0 19.4,15 Z</StreamGeometry>
+  <!-- alert circle -->
+  <StreamGeometry x:Key="IconError">M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 Z M12,8 L12,12 M12,16 L12.01,16</StreamGeometry>
+  <!-- power -->
+  <StreamGeometry x:Key="IconPower">M18.36,6.64 A9,9 0 0 1 20.77,15 M6.16,6.16 A9,9 0 1 0 18.84,18.84 M12,2 L12,12</StreamGeometry>
+  <!-- rotate -->
+  <StreamGeometry x:Key="IconRotate">M23,4 L23,10 L17,10 M20.49,15 A9,9 0 1 1 18.37,5.64 L23,10</StreamGeometry>
+  <!-- wifi on (simplified - 3 concentric arcs + dot) -->
+  <StreamGeometry x:Key="IconWifiOn">M2,8.5 A14,14 0 0 1 22,8.5 M5,12 A10,10 0 0 1 19,12 M8.5,15.5 A6,6 0 0 1 15.5,15.5 M12,19 L12.01,19</StreamGeometry>
+  <!-- wifi off -->
+  <StreamGeometry x:Key="IconWifiOff">M2,8.5 A14,14 0 0 1 22,8.5 M5,12 A10,10 0 0 1 19,12 M8.5,15.5 A6,6 0 0 1 15.5,15.5 M15,17 L21,23 M21,17 L15,23</StreamGeometry>
+</ResourceDictionary>
